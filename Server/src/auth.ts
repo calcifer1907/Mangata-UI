@@ -11,13 +11,13 @@ export const createToken = (userId: string, username: string) => {
   const expiresIn = JWT_EXPIRATION as jwt.SignOptions["expiresIn"];
   return jwt.sign({ userId, username }, JWT_SECRET, {
     expiresIn: expiresIn,
-    algorithm: "RS256",
+    algorithm: "HS256",
   });
 };
 
 export const verifyToken = (token: string) => {
   try {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, JWT_SECRET, { algorithms: ["HS256"] });
   } catch (err) {
     return null;
   }

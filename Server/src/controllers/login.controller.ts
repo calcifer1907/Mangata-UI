@@ -38,6 +38,7 @@ export const getAllUser = async (request: Request, response: Response) => {
       MENU: rows,
     });
   } catch (error) {
+    console.log(error);
     return response.status(500).json({ message: "Something went wrong" });
   }
 };
