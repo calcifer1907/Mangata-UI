@@ -16,6 +16,7 @@ import { useContextUser } from "../hooks/useContextUser";
 import { login } from "../utils/api/agent";
 
 /**Libreries  */
+import { AxiosError } from "axios";
 import { enqueueSnackbar } from "notistack";
 
 import LogoMangata from "../assets/Mangata.svg";
@@ -47,10 +48,13 @@ const Login: FC = () => {
         navigation("/");
         setLoading(false);
       }
-    } catch (error: any) {
-      console.log(error);
+    } catch (error: unknown) {
       setLoading(false);
-      const message = error.response.data.message;
+      const message =
+        error instanceof AxiosError
+          ? (error.response?.data as { message?: string })?.message ??
+          "Error al iniciar sesión"
+          : "Error al iniciar sesión";
       enqueueSnackbar(message, {
         variant: "warning",
         anchorOrigin: {
