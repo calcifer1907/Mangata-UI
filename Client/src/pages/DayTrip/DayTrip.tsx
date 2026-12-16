@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import Paper from "@mui/material/Paper";
@@ -27,6 +27,7 @@ import Wifi from "../../assets/Icons/Wifi.svg";
 
 const DayTrip = () => {
   const { t } = useTranslation("home");
+  const promoRef = useRef<HTMLDivElement>(null);
   const [price, setPrice] = useState<number | null>(null);
   const [priceStatus, setPriceStatus] = useState<"loading" | "ready" | "error">(
     "loading",
@@ -59,6 +60,29 @@ const DayTrip = () => {
       active = false;
     };
   }, []);
+
+  const tiltPromo = (event: MouseEvent<HTMLDivElement>) => {
+    const card = promoRef.current;
+    if (!card) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const bounds = card.getBoundingClientRect();
+    const px = (event.clientX - bounds.left) / bounds.width;
+    const py = (event.clientY - bounds.top) / bounds.height;
+    card.style.setProperty("--rx", `${(0.5 - py) * 14}deg`);
+    card.style.setProperty("--ry", `${(px - 0.5) * 18}deg`);
+    card.style.setProperty("--mx", `${px * 100}%`);
+    card.style.setProperty("--my", `${py * 100}%`);
+  };
+
+  const resetPromo = () => {
+    const card = promoRef.current;
+    if (!card) return;
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+    card.style.removeProperty("--mx");
+    card.style.removeProperty("--my");
+  };
 
   return (
     <Box className="content-day-trip" component="section">
@@ -100,59 +124,104 @@ const DayTrip = () => {
             <Box className="daytrip-price-rule" />
           </Box>
         )}
-      <Box
-        className="d-flex align-items-center justify-content-center flex-wrap flex-row"
-        sx={{
-          gap: { xs: 1.5, sm: 2, lg: 3 },
-          paddingBlock: { xs: 1, lg: 2 },
-          marginBottom: { xs: 0, lg: 25 },
-        }}
-      >
         <Box
-          component="img"
-          src={SpeedBoat}
-          alt="Speed Boat"
-          width={{ xs: 48, sm: 64, lg: 112 }}
-        />
-        <Box
-          component="img"
-          src={Champagne}
-          alt="Champagne"
-          width={{ xs: 48, sm: 64, lg: 112 }}
-        />
-        <Box
-          component="img"
-          src={Towel}
-          alt="Towel"
-          width={{ xs: 48, sm: 64, lg: 112 }}
-        />
-        <Box
-          component="img"
-          src={hammocks}
-          alt="Hammocks"
-          width={{ xs: 48, sm: 64, lg: 112 }}
-        />
-        <Box
-          component="img"
-          src={Wifi}
-          alt="Wifi"
-          width={{ xs: 48, sm: 64, lg: 112 }}
-        />
+          className="d-flex align-items-center justify-content-center flex-wrap flex-row"
+          sx={{
+            gap: { xs: 1.5, sm: 2, lg: 3 },
+            paddingBlock: { xs: 1, lg: 2 },
+          }}
+        >
+          <Box
+            component="img"
+            src={SpeedBoat}
+            alt="Speed Boat"
+            width={{ xs: 48, sm: 64, lg: 112 }}
+          />
+          <Box
+            component="img"
+            src={Champagne}
+            alt="Champagne"
+            width={{ xs: 48, sm: 64, lg: 112 }}
+          />
+          <Box
+            component="img"
+            src={Towel}
+            alt="Towel"
+            width={{ xs: 48, sm: 64, lg: 112 }}
+          />
+          <Box
+            component="img"
+            src={hammocks}
+            alt="Hammocks"
+            width={{ xs: 48, sm: 64, lg: 112 }}
+          />
+          <Box
+            component="img"
+            src={Wifi}
+            alt="Wifi"
+            width={{ xs: 48, sm: 64, lg: 112 }}
+          />
+        </Box>
       </Box>
+      <Box className="daytrip-promo" component="section">
+        <Typography className="title-home color-blue-dark">
+          {t("dayTripPromoKicker")}
+        </Typography>
+        <Box
+          className="daytrip-promo-stage"
+          onMouseMove={tiltPromo}
+          onMouseLeave={resetPromo}
+        >
+          <Box ref={promoRef} className="daytrip-promo-card">
+            <Box className="daytrip-promo-offer">
+              <Typography className="daytrip-promo-emoji" aria-hidden>
+                🍸🍹
+              </Typography>
+              <Typography className="daytrip-promo-badge">
+                {t("dayTripPromoCocktailsBadge")}
+              </Typography>
+              <Typography component="h3" className="daytrip-promo-title">
+                {t("dayTripPromoCocktailsTitle")}
+              </Typography>
+              <Typography className="daytrip-promo-body">
+                {t("dayTripPromoCocktailsBody")}
+              </Typography>
+              <Box className="daytrip-promo-chips">
+                <span>{t("dayTripPromoCocktail1")}</span>
+                <span>{t("dayTripPromoCocktail2")}</span>
+                <span>{t("dayTripPromoCocktail3")}</span>
+              </Box>
+            </Box>
+            <Box className="daytrip-promo-divider" aria-hidden />
+            <Box className="daytrip-promo-offer">
+              <Typography className="daytrip-promo-emoji" aria-hidden>
+                🍺🍻
+              </Typography>
+              <Typography className="daytrip-promo-badge">
+                {t("dayTripPromoBeerBadge")}
+              </Typography>
+              <Typography component="h3" className="daytrip-promo-title">
+                {t("dayTripPromoBeerTitle")}
+              </Typography>
+              <Typography className="daytrip-promo-body">
+                {t("dayTripPromoBeerBody")}
+              </Typography>
+              <Typography className="daytrip-promo-deal">
+                {t("dayTripPromoBeerDeal")}
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
       </Box>
       <Box className="p-relative">
         <Box
-          className="background-ligth-blue  margin-top-8 margin-buttom"
+          className="background-ligth-blue"
           sx={{
-            height: { xs: "auto", xl: "400px" },
-            paddingBlock: { xs: 2, xl: 0 },
-            top: { xs: 0, lg: "200px" },
+            paddingBlock: { xs: 2, md: 4 },
           }}
         >
           <Box
             sx={{
-              position: { xs: "inherit", xl: "absolute" },
-              top: { xs: 0, lg: "-200px" },
               width: "100%",
               margin: "0 auto",
             }}
@@ -214,6 +283,7 @@ const DayTrip = () => {
           <QuiltedImageList images={images} />
         </Box>
       </Box>
+
       <Box className="daytrip-fee">
         <Container maxWidth="md">
           <Paper elevation={0} className="home-schedule-card home-schedule-fee">
