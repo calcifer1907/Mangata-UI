@@ -10,6 +10,7 @@ interface IProps {
   description: string;
   linkButton?: string;
   titleButton?: string;
+  link?: boolean;
   onClick?: () => void;
 }
 
@@ -27,11 +28,12 @@ const Banner = ({
   description,
   linkButton,
   titleButton,
-  onClick = () => {},
+  link = false,
+  onClick = () => { },
 }: IProps) => {
   const { t } = useTranslation("home");
   return (
-    <Box className={`container-day-banner banner-view-${linkButton}`}>
+    <Box className={`container-day-banner banner-view-${link ? "LodgingReserve" : linkButton}`}>
       <Box sx={STYLES.CONTAINER}>
         <Box>
           <Typography
@@ -59,7 +61,7 @@ const Banner = ({
         {linkButton && (
           <Button
             className="button-reservation transition-all duration-200 hover:scale-105 active:scale-95"
-            to={`/${linkButton}`}
+            to={`${link ? "" : "/"}${linkButton}`}
             component={NavLink}
             onClick={onClick}
           >

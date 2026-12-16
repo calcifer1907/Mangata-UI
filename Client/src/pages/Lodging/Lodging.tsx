@@ -11,10 +11,11 @@ const Lodging = () => {
   return (
     <Box>
       <Banner
+        link={true}
         title="titleLodging1"
         titleTwo="titleLodging2"
         description=""
-        linkButton="LodgingReserve"
+        linkButton="https://engine.ayenda.co/mangata-beach"
       />
 
       <Box
