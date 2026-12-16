@@ -16,7 +16,10 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
+import { formatPrice } from "../../generalFunctions/formaters";
 import { buildWhatsAppUrl } from "../../generalFunctions/generalFunction";
+import type { IMinMaxResponse } from "../../interfaces/IAccompanist";
+import { getMinMax } from "../../utils/api/agent";
 import { FAQ_DATA, INITIAL_QUICK_REPLIES, MAIN_MENU_ID, type FaqEntry, type FaqLink } from "./chatbotData";
 
 import "./ChatBot.css";
@@ -42,6 +45,38 @@ function generateId(): string {
   return Math.random().toString(36).slice(2, 10);
 }
 
+interface BoatPrice {
+  amount: number;
+  description: string;
+}
+
+interface ChatPrices {
+  dayTrip: number | null;
+  boat: BoatPrice[];
+}
+
+const EMPTY_PRICES: ChatPrices = { dayTrip: null, boat: [] };
+
+const BOAT_PRICE_LABELS: Record<string, { es: string; en: string }> = {
+  descritionPrice1: {
+    es: "Recorrido de bahía al atardecer - una hora",
+    en: "Sunset bay tour - one hour",
+  },
+  descritionPrice2: {
+    es: "Tour Islas del Rosario",
+    en: "Rosario Islands tour",
+  },
+};
+
+function validAmount(value: unknown): number | null {
+  const amount = Number(value);
+  return Number.isFinite(amount) && amount > 0 ? amount : null;
+}
+
+function asPriceList(value: unknown): IMinMaxResponse[] {
+  return Array.isArray(value) ? value : [];
+}
+
 export default function ChatBot() {
   const { i18n } = useTranslation();
   const [chatLang, setChatLang] = useState<"es" | "en">(
@@ -57,11 +92,104 @@ export default function ChatBot() {
   const [initialized, setInitialized] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const typingTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const pricesRef = useRef<ChatPrices | null>(null);
+  const pricesPromiseRef = useRef<Promise<ChatPrices> | null>(null);
+  const sessionRef = useRef(0);
 
   const labelForLang = (faq: FaqEntry, l: "es" | "en") => (l === "en" ? faq.labelEn : faq.labelEs);
   const answerForLang = (faq: FaqEntry, l: "es" | "en") => (l === "en" ? faq.answerEn : faq.answerEs);
   const label = (faq: FaqEntry) => labelForLang(faq, lang);
-  const answer = (faq: FaqEntry) => answerForLang(faq, lang);
+
+  const loadPrices = useCallback(() => {
+    if (pricesRef.current) return Promise.resolve(pricesRef.current);
+    if (!pricesPromiseRef.current) {
+      pricesPromiseRef.current = Promise.all([
+        getMinMax.getListData("DAY_TRIP").catch(() => [] as IMinMaxResponse[]),
+        getMinMax.getListData("BOAT_RESERVE").catch(() => [] as IMinMaxResponse[]),
+      ])
+        .then(([dayTripRes, boatRes]) => {
+          const dayTripList = asPriceList(dayTripRes);
+          const boatList = asPriceList(boatRes);
+          const next: ChatPrices = {
+            dayTrip: validAmount(dayTripList[0]?.max),
+            boat: boatList.flatMap((item) => {
+              const amount = validAmount(item?.max);
+              if (amount == null) return [];
+              return [{ amount, description: item.description ?? "" }];
+            }),
+          };
+          pricesRef.current = next;
+          return next;
+        })
+        .catch(() => {
+          pricesPromiseRef.current = null;
+          return EMPTY_PRICES;
+        });
+    }
+    return pricesPromiseRef.current;
+  }, []);
+
+  const boatOptionLabel = (description: string, l: "es" | "en") => {
+    const known = BOAT_PRICE_LABELS[description]?.[l];
+    if (known) return known;
+    const translated = i18n.t(description, {
+      ns: "home",
+      lng: l,
+      defaultValue: description,
+    });
+    return translated && translated !== description ? translated : description;
+  };
+
+  const answerWithPrices = (faq: FaqEntry, l: "es" | "en", catalog: ChatPrices) => {
+    const base = answerForLang(faq, l);
+
+    if (faq.id === "prices") {
+      const lines: string[] = [];
+      if (catalog.dayTrip != null) {
+        lines.push(
+          l === "en"
+            ? `🏖️ Day trip: ${formatPrice(catalog.dayTrip)} per person`
+            : `🏖️ Pasadía: ${formatPrice(catalog.dayTrip)} por persona`,
+        );
+      }
+      if (catalog.boat.length) {
+        lines.push(l === "en" ? "🚤 Boat rental:" : "🚤 Renta de bote:");
+        catalog.boat.forEach((item) => {
+          const name = boatOptionLabel(item.description, l);
+          lines.push(
+            name
+              ? `• ${name}: ${formatPrice(item.amount)}`
+              : `• ${formatPrice(item.amount)}`,
+          );
+        });
+      }
+      if (!lines.length) return base;
+      return l === "en"
+        ? `These are our current prices:\n\n${lines.join("\n")}`
+        : `Estos son nuestros precios actuales:\n\n${lines.join("\n")}`;
+    }
+
+    if (faq.id === "daytrip" && catalog.dayTrip != null) {
+      const line =
+        l === "en"
+          ? `Current price: ${formatPrice(catalog.dayTrip)} per person.`
+          : `Precio actual: ${formatPrice(catalog.dayTrip)} por persona.`;
+      return `${base}\n\n${line}`;
+    }
+
+    if (faq.id === "boat" && catalog.boat.length) {
+      const lines = catalog.boat.map((item) => {
+        const name = boatOptionLabel(item.description, l);
+        return name
+          ? `• ${name}: ${formatPrice(item.amount)}`
+          : `• ${formatPrice(item.amount)}`;
+      });
+      const header = l === "en" ? "Current prices:" : "Precios actuales:";
+      return `${base}\n\n${header}\n${lines.join("\n")}`;
+    }
+
+    return base;
+  };
 
   const scrollToBottom = useCallback(() => {
     requestAnimationFrame(() => {
@@ -111,6 +239,7 @@ export default function ChatBot() {
 
   const handleOpen = () => {
     setOpen(true);
+    loadPrices();
     if (!initialized) {
       setInitialized(true);
       showWelcome(lang);
@@ -121,6 +250,7 @@ export default function ChatBot() {
 
   const handleLangChange = (newLang: "es" | "en") => {
     if (newLang === lang) return;
+    sessionRef.current += 1;
     if (typingTimerRef.current) {
       clearTimeout(typingTimerRef.current);
       typingTimerRef.current = null;
@@ -130,6 +260,32 @@ export default function ChatBot() {
     setMessages([]);
     setInput("");
     showWelcome(newLang);
+  };
+
+  const replyToFaq = (faq: FaqEntry, l: "es" | "en") => {
+    const quickReplies =
+      faq.id === MAIN_MENU_ID ? INITIAL_QUICK_REPLIES : faq.followUpIds;
+    const showWhatsApp = faq.id === "person";
+    const pageLinks =
+      faq.link && faq.id !== MAIN_MENU_ID && faq.id !== "person"
+        ? [faq.link]
+        : undefined;
+
+    const deliver = (text: string) =>
+      addBotMessage(text, quickReplies, showWhatsApp, pageLinks);
+
+    if (faq.id !== "prices" && faq.id !== "daytrip" && faq.id !== "boat") {
+      deliver(answerForLang(faq, l));
+      return;
+    }
+
+    const session = sessionRef.current;
+    if (!pricesRef.current) setTyping(true);
+
+    loadPrices().then((catalog) => {
+      if (session !== sessionRef.current) return;
+      deliver(answerWithPrices(faq, l, catalog));
+    });
   };
 
   const handleQuickReply = (faqId: string) => {
@@ -146,18 +302,7 @@ export default function ChatBot() {
       },
     ]);
 
-    if (faqId === MAIN_MENU_ID) {
-      addBotMessage(answer(faq), INITIAL_QUICK_REPLIES);
-    } else if (faqId === "person") {
-      addBotMessage(answer(faq), faq.followUpIds, true);
-    } else {
-      addBotMessage(
-        answer(faq),
-        faq.followUpIds,
-        false,
-        faq.link ? [faq.link] : undefined,
-      );
-    }
+    replyToFaq(faq, lang);
   };
 
   const findBestMatch = (text: string): FaqEntry | null => {
@@ -209,18 +354,7 @@ export default function ChatBot() {
 
     const match = findBestMatch(trimmed);
     if (match) {
-      if (match.id === MAIN_MENU_ID) {
-        addBotMessage(answer(match), INITIAL_QUICK_REPLIES);
-      } else if (match.id === "person") {
-        addBotMessage(answer(match), match.followUpIds, true);
-      } else {
-        addBotMessage(
-          answer(match),
-          match.followUpIds,
-          false,
-          match.link ? [match.link] : undefined,
-        );
-      }
+      replyToFaq(match, lang);
     } else {
       const fallback =
         lang === "en"
