@@ -23,7 +23,7 @@ export const rooms: Room[] = [
     maxCapacity: 2,
     size: "90 M²",
     description:
-      "En medio de la naturaleza disfrutará de una estancia lujosa, una villa superior con detalles extras pensados para aquellos que quieren celebrar...",
+      "Políticas de ingreso: Check In 16:00 - Check Out 13:00",
     price: "$ 892.500 COP",
     images: [
       {
@@ -45,7 +45,7 @@ export const rooms: Room[] = [
     maxCapacity: 3,
     size: "90 M²",
     description:
-      "En medio de la naturaleza disfrutará de una estancia lujosa, una villa superior con detalles extras pensados para aquellos que quieren celebrar...",
+      "Políticas de ingreso: Check In 16:00 - Check Out 13:00",
     price: "$ 892.500 COP",
     images: [
       {
@@ -72,7 +72,7 @@ export const rooms: Room[] = [
     maxCapacity: 2,
     size: "90 M²",
     description:
-      "En medio de la naturaleza disfrutará de una estancia lujosa, una villa superior con detalles extras pensados para aquellos que quieren celebrar...",
+      "Políticas de ingreso: Check In 16:00 - Check Out 13:00",
     price: "$ 892.500 COP",
     images: [
       {
@@ -99,7 +99,7 @@ export const rooms: Room[] = [
     maxCapacity: 4,
     size: "90 M²",
     description:
-      "En medio de la naturaleza disfrutará de una estancia lujosa, una villa superior con detalles extras pensados para aquellos que quieren celebrar...",
+      "Políticas de ingreso: Check In 16:00 - Check Out 13:00",
     price: "$ 1.106.700 COP",
     images: [
       {
