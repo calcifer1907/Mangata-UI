@@ -851,6 +851,48 @@
   }
 }
 
+/* ══════════════════════════════════════════════════════════
+   RESERVATION FORM
+   ══════════════════════════════════════════════════════════ */
+.boat-container {
+  width: 100%;
+  padding: 2.5rem 2rem 4rem;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f9fc 55%, #eef2f7 100%);
+}
+
+.boat-content-wrapper {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.boat-header {
+  margin-bottom: 0.5rem;
+}
+
+.boat-stepper-container {
+  background: #fff;
+  border: 1px solid rgba(43, 61, 94, 0.08);
+  border-radius: 20px;
+  padding: 1.75rem 2rem 1.5rem;
+  box-shadow: 0 12px 36px rgba(43, 61, 94, 0.06);
+}
+
+.boat-form-container,
+.boat-summary {
+  width: 100%;
+  max-width: 100%;
+}
+
+.boat-step-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
 @media (max-width: 600px) {
   .boat-features-grid {
     grid-template-columns: 1fr;
@@ -888,5 +930,14 @@
 
   .boat-timeline-card {
     padding: 1.4rem;
+  }
+
+  .boat-container {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .boat-stepper-container {
+    padding: 1.25rem 1rem 1rem;
+    border-radius: 16px;
   }
 }

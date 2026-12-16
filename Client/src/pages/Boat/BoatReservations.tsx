@@ -77,8 +77,8 @@ const BoatReservations = () => {
   ];
 
   const handleNextStep = (back = false) => (
-    <Box className="d-flex gap-16 justify-content-between">
-      {back ? (
+    <Box className="boat-step-actions">
+      {back && (
         <ButtonComponent
           title={t("back")}
           onClick={handleBack}
@@ -86,8 +86,6 @@ const BoatReservations = () => {
           background="background-gray"
           colorTitle="black"
         />
-      ) : (
-        <div></div>
       )}
       <ButtonComponent
         title={t("next")}
@@ -418,7 +416,7 @@ const BoatReservations = () => {
                       )}
 
                       {/* Botones de navegación */}
-                      <Box className="d-flex gap-16 justify-content-space-between flex-wrap">
+                      <Box className="boat-step-actions">
                         <ButtonComponent
                           title={t("back")}
                           onClick={handleBack}
