@@ -107,7 +107,7 @@ export const rooms: Room[] = [
       },
     ],
   },
-  /*{
+  {
     id: "104",
     title: "Cabaña 104",
     roomCount: 2,
@@ -119,10 +119,29 @@ export const rooms: Room[] = [
     images: [
       {
         id: 1,
-        url: "/images/Lodging/IMG_4314.webp",
+        url: "/images/Lodging/IMG_401.webp",
+        alt: "Vista principal de la villa",
+      },
+      {
+        id: 2,
+        url: "/images/Lodging/IMG_402.webp",
+        alt: "Vista principal de la villa",
+      },
+      {
+        id: 3,
+        url: "/images/Lodging/IMG_403.webp",
+        alt: "Vista principal de la villa",
+      },
+      {
+        id: 4,
+        url: "/images/Lodging/IMG_404.webp",
+        alt: "Vista principal de la villa",
+      },
+      {
+        id: 5,
+        url: "/images/Lodging/IMG_405.webp",
         alt: "Vista principal de la villa",
       },
     ],
   },
-*/
 ];
