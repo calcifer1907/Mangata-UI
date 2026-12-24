@@ -115,7 +115,7 @@ export const rooms: Room[] = [
     size: "90 M²",
     description:
       "Políticas de ingreso: Check In 16:00 - Check Out 13:00",
-    price: "$ 1.106.700 COP",
+    price: "$ 892.500 COP",
     images: [
       {
         id: 1,
