@@ -28,13 +28,18 @@ export const rooms: Room[] = [
     images: [
       {
         id: 1,
-        url: "/images/Lodging/IMG_4318.webp",
+        url: "/images/Lodging/IMG_7495.webp",
         alt: "Vista principal de la villa",
       },
       {
         id: 2,
-        url: "/images/Lodging/IMG_4319.webp",
+        url: "/images/Lodging/IMG_7541.webp",
         alt: "Habitación principal",
+      },
+      {
+        id: 3,
+        url: "/images/Lodging/IMG_7472.webp",
+        alt: "Baño de lujo",
       },
     ],
   },
@@ -50,18 +55,28 @@ export const rooms: Room[] = [
     images: [
       {
         id: 1,
-        url: "/images/Lodging/IMG_4320.webp",
+        url: "/images/Lodging/IMG_7425.webp",
         alt: "Vista principal de la villa",
       },
       {
         id: 2,
-        url: "/images/Lodging/IMG_4321.webp",
+        url: "/images/Lodging/IMG_7385.webp",
         alt: "Habitación principal",
       },
       {
         id: 3,
-        url: "/images/Lodging/IMG_4322.webp",
-        alt: "Baño de lujo",
+        url: "/images/Lodging/IMG_7377.webp",
+        alt: "Desayuno en la terraza",
+      },
+      {
+        id: 4,
+        url: "/images/Lodging/IMG_4320.webp",
+        alt: "Desayuno en la terraza",
+      },
+      {
+        id: 5,
+        url: "/images/Lodging/IMG_4321.webp",
+        alt: "Desayuno en la terraza",
       },
     ],
   },
@@ -77,12 +92,12 @@ export const rooms: Room[] = [
     images: [
       {
         id: 1,
-        url: "/images/Lodging/IMG_4315.webp",
+        url: "/images/Lodging/IMG_4313.webp",
         alt: "Vista principal de la villa",
       },
       {
         id: 2,
-        url: "/images/Lodging/IMG_4316.webp",
+        url: "/images/Lodging/IMG_4312.webp",
         alt: "Habitación principal",
       },
       {
@@ -92,7 +107,7 @@ export const rooms: Room[] = [
       },
     ],
   },
-  {
+  /*{
     id: "104",
     title: "Cabaña 104",
     roomCount: 2,
@@ -109,5 +124,5 @@ export const rooms: Room[] = [
       },
     ],
   },
-
+*/
 ];
