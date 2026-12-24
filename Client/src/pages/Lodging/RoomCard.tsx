@@ -201,6 +201,7 @@ const RoomCard: React.FC<RoomCardProps> = ({
         onClose={handleClose}
         fullScreen={fullScreen}
         maxWidth={false}
+        sx={{ zIndex: (muiTheme) => muiTheme.zIndex.snackbar + 1 }}
         slotProps={{
           paper: { className: "roomGalleryPaper" },
           backdrop: { className: "roomGalleryBackdrop" },
