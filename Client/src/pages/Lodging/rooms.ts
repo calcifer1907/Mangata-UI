@@ -107,7 +107,7 @@ export const rooms: Room[] = [
       },
     ],
   },
-  /*{
+  {
     id: "104",
     title: "Cabaña 104",
     roomCount: 2,
@@ -115,14 +115,33 @@ export const rooms: Room[] = [
     size: "90 M²",
     description:
       "Políticas de ingreso: Check In 16:00 - Check Out 13:00",
-    price: "$ 1.106.700 COP",
+    price: "$ 892.500 COP",
     images: [
       {
         id: 1,
-        url: "/images/Lodging/IMG_4314.webp",
-        alt: "Vista principal de la villa",
+        url: "/images/Lodging/IMG_401.webp",
+        alt: "Camino de acceso a la cabaña",
+      },
+      {
+        id: 2,
+        url: "/images/Lodging/IMG_402.webp",
+        alt: "Entrada de la cabaña",
+      },
+      {
+        id: 3,
+        url: "/images/Lodging/IMG_403.webp",
+        alt: "Habitación principal",
+      },
+      {
+        id: 4,
+        url: "/images/Lodging/IMG_404.webp",
+        alt: "Baño de lujo",
+      },
+      {
+        id: 5,
+        url: "/images/Lodging/IMG_405.webp",
+        alt: "Salón de la cabaña",
       },
     ],
   },
-*/
 ];

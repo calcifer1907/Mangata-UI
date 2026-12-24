@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -10,15 +10,13 @@ import {
   Chip,
   IconButton,
   Dialog,
-  DialogContent,
-  DialogTitle,
   useTheme,
   useMediaQuery,
 } from "@mui/material";
 import {
   Close as CloseIcon,
-  ArrowBackIos,
-  ArrowForwardIos,
+  ChevronLeft,
+  ChevronRight,
 } from "@mui/icons-material";
 
 import "./RoomCard.css";
@@ -46,6 +44,8 @@ const RoomCard: React.FC<RoomCardProps> = ({
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("md"));
   const cabinTitle = t("roomDetailCabinTitle", { id });
+  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const currentImage = images[selectedImageIndex];
 
   const handleOpen = (index: number = 0) => {
     setSelectedImageIndex(index);
@@ -67,6 +67,37 @@ const RoomCard: React.FC<RoomCardProps> = ({
       prevIndex === 0 ? images.length - 1 : prevIndex - 1,
     );
   };
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSelectedImageIndex((prevIndex) =>
+          prevIndex === images.length - 1 ? 0 : prevIndex + 1,
+        );
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSelectedImageIndex((prevIndex) =>
+          prevIndex === 0 ? images.length - 1 : prevIndex - 1,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, images.length]);
+
+  useEffect(() => {
+    if (!open) return;
+    thumbRefs.current[selectedImageIndex]?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+      block: "nearest",
+    });
+  }, [open, selectedImageIndex]);
 
   return (
     <>
@@ -165,175 +196,114 @@ const RoomCard: React.FC<RoomCardProps> = ({
         </Box>
       </Card>
 
-      {/* Dialog para vista previa de imágenes */}
       <Dialog
         open={open}
         onClose={handleClose}
         fullScreen={fullScreen}
-        maxWidth="lg"
-        fullWidth
+        maxWidth={false}
+        slotProps={{
+          paper: { className: "roomGalleryPaper" },
+          backdrop: { className: "roomGalleryBackdrop" },
+        }}
       >
-        <DialogTitle
-          sx={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            pb: 1,
-          }}
-        >
-          <Typography variant="h6">
-            {t("roomCardGallery", { title: cabinTitle })}
-          </Typography>
-          <IconButton
-            onClick={handleClose}
-            size="small"
-            aria-label={t("roomCardClose")}
-          >
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
+        <Box className="roomGallery">
+          <Box className="roomGalleryHeader">
+            <Box className="roomGalleryHeading">
+              <Typography className="roomGalleryEyebrow">
+                {t("roomCardGalleryLabel")}
+              </Typography>
+              <Typography component="h2" className="roomGalleryTitle">
+                {cabinTitle}
+              </Typography>
+            </Box>
 
-        <DialogContent sx={{ position: "relative", p: 0 }}>
-          {/* Imagen principal en el dialog */}
-          <Box
-            sx={{ position: "relative", height: fullScreen ? "60vh" : "70vh" }}
-          >
-            <CardMedia
-              component="img"
-              image={images[selectedImageIndex]?.url}
-              alt={images[selectedImageIndex]?.alt}
-              sx={{
-                width: "100%",
-                height: "100%",
-                objectFit: "contain",
-              }}
-            />
+            <Box className="roomGalleryHeaderMeta">
+              <Typography className="roomGalleryCounter">
+                {String(selectedImageIndex + 1).padStart(2, "0")}
+                <span> / {String(images.length).padStart(2, "0")}</span>
+              </Typography>
+              <IconButton
+                onClick={handleClose}
+                className="roomGalleryClose"
+                aria-label={t("roomCardClose")}
+              >
+                <CloseIcon />
+              </IconButton>
+            </Box>
+          </Box>
 
-            {/* Controles de navegación */}
+          <Box className="roomGalleryStage">
+            {currentImage?.url && (
+              <>
+                <CardMedia
+                  component="img"
+                  image={currentImage.url}
+                  alt=""
+                  aria-hidden
+                  className="roomGalleryBackdropImage"
+                />
+                <CardMedia
+                  component="img"
+                  image={currentImage.url}
+                  alt={currentImage.alt}
+                  className="roomGalleryImage"
+                />
+              </>
+            )}
+
             {images.length > 1 && (
               <>
                 <IconButton
                   onClick={handlePrevImage}
                   aria-label={t("roomDetailPrevImage")}
-                  sx={{
-                    position: "absolute",
-                    left: 16,
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    backgroundColor: "rgba(0, 0, 0, 0.5)",
-                    color: "white",
-                    "&:hover": {
-                      backgroundColor: "rgba(0, 0, 0, 0.7)",
-                    },
-                  }}
+                  className="roomGalleryNav roomGalleryNavPrev"
                 >
-                  <ArrowBackIos />
+                  <ChevronLeft />
                 </IconButton>
-
                 <IconButton
                   onClick={handleNextImage}
                   aria-label={t("roomDetailNextImage")}
-                  sx={{
-                    position: "absolute",
-                    right: 16,
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    backgroundColor: "rgba(0, 0, 0, 0.5)",
-                    color: "white",
-                    "&:hover": {
-                      backgroundColor: "rgba(0, 0, 0, 0.7)",
-                    },
-                  }}
+                  className="roomGalleryNav roomGalleryNavNext"
                 >
-                  <ArrowForwardIos />
+                  <ChevronRight />
                 </IconButton>
               </>
             )}
-
-            {/* Indicador de imagen */}
-            <Box
-              sx={{
-                position: "absolute",
-                bottom: 16,
-                left: "50%",
-                transform: "translateX(-50%)",
-                display: "flex",
-                gap: 1,
-                backgroundColor: "rgba(0, 0, 0, 0.5)",
-                padding: "4px 8px",
-                borderRadius: 2,
-              }}
-            >
-              {images.map((image, index) => (
-                <Box
-                  key={image.id}
-                  sx={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: "50%",
-                    backgroundColor:
-                      index === selectedImageIndex
-                        ? "primary.main"
-                        : "rgba(255, 255, 255, 0.5)",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => setSelectedImageIndex(index)}
-                />
-              ))}
-            </Box>
           </Box>
 
-          {/* Miniaturas en el dialog */}
           {images.length > 1 && (
-            <Box
-              sx={{
-                display: "flex",
-                gap: 1,
-                p: 2,
-                overflowX: "auto",
-                borderTop: 1,
-                borderColor: "divider",
-              }}
-            >
+            <Box className="roomGalleryThumbs" role="list">
               {images.map((image, index) => (
-                <CardMedia
+                <button
                   key={image.id}
-                  component="img"
-                  image={image.url}
-                  alt={image.alt}
-                  sx={{
-                    width: 80,
-                    height: 60,
-                    objectFit: "cover",
-                    borderRadius: 1,
-                    cursor: "pointer",
-                    opacity: index === selectedImageIndex ? 1 : 0.6,
-                    border: index === selectedImageIndex ? 2 : 0,
-                    borderColor: "primary.main",
-                    "&:hover": {
-                      opacity: 1,
-                    },
+                  type="button"
+                  ref={(node) => {
+                    thumbRefs.current[index] = node;
                   }}
+                  className={[
+                    "roomGalleryThumb",
+                    index === selectedImageIndex ? "roomGalleryThumbActive" : "",
+                  ].join(" ")}
                   onClick={() => setSelectedImageIndex(index)}
-                />
+                  aria-label={image.alt}
+                  aria-current={index === selectedImageIndex ? "true" : undefined}
+                >
+                  <img src={image.url} alt="" />
+                </button>
               ))}
             </Box>
           )}
 
-          {/* Información de la imagen actual */}
-          <Box sx={{ p: 2 }}>
-            <Typography variant="body2" color="text.secondary">
-              {images[selectedImageIndex]?.alt ||
+          <Box className="roomGalleryFooter">
+            <Typography className="roomGalleryCaption">
+              {currentImage?.alt ||
                 t("roomCardImageOf", {
                   current: selectedImageIndex + 1,
                   total: images.length,
                 })}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
-              {selectedImageIndex + 1} / {images.length}
-            </Typography>
           </Box>
-        </DialogContent>
+        </Box>
       </Dialog>
     </>
   );
