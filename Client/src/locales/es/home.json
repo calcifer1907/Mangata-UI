@@ -228,6 +228,7 @@
         "roomCardMorePhotos": "+{{count}} más",
         "roomCardViewDetail": "Ver detalle",
         "roomCardGallery": "{{title}} - Galería",
+        "roomCardGalleryLabel": "Galería",
         "roomCardClose": "Cerrar",
         "roomCardImageOf": "Imagen {{current}} de {{total}}"
 }

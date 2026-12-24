@@ -120,27 +120,27 @@ export const rooms: Room[] = [
       {
         id: 1,
         url: "/images/Lodging/IMG_401.webp",
-        alt: "Vista principal de la villa",
+        alt: "Camino de acceso a la cabaña",
       },
       {
         id: 2,
         url: "/images/Lodging/IMG_402.webp",
-        alt: "Vista principal de la villa",
+        alt: "Entrada de la cabaña",
       },
       {
         id: 3,
         url: "/images/Lodging/IMG_403.webp",
-        alt: "Vista principal de la villa",
+        alt: "Habitación principal",
       },
       {
         id: 4,
         url: "/images/Lodging/IMG_404.webp",
-        alt: "Vista principal de la villa",
+        alt: "Baño de lujo",
       },
       {
         id: 5,
         url: "/images/Lodging/IMG_405.webp",
-        alt: "Vista principal de la villa",
+        alt: "Salón de la cabaña",
       },
     ],
   },

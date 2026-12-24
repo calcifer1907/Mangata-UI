@@ -97,3 +97,243 @@
   border-color: #ffffff;
   background-color: rgba(255, 255, 255, 0.08);
 }
+
+.roomGalleryBackdrop {
+  background-color: rgba(12, 10, 8, 0.78);
+  backdrop-filter: blur(10px);
+}
+
+.roomGalleryPaper {
+  width: min(1120px, calc(100vw - 48px));
+  max-width: min(1120px, calc(100vw - 48px));
+  height: min(860px, calc(100vh - 48px));
+  margin: 24px;
+  background: #141210;
+  color: #f6f1ea;
+  border-radius: 0;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.roomGallery {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.roomGalleryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.roomGalleryHeading {
+  min-width: 0;
+}
+
+.roomGalleryEyebrow {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(246, 241, 234, 0.58);
+}
+
+.roomGalleryTitle {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.roomGalleryHeaderMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.roomGalleryCounter {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #f6f1ea;
+}
+
+.roomGalleryCounter span {
+  color: rgba(246, 241, 234, 0.45);
+}
+
+.roomGalleryClose {
+  color: #f6f1ea;
+  border-radius: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.roomGalleryClose:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.roomGalleryStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0d0c0b;
+}
+
+.roomGalleryBackdropImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(28px) brightness(0.42);
+  transform: scale(1.12);
+}
+
+.roomGalleryImage {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 112px);
+  max-height: calc(100% - 32px);
+  object-fit: contain;
+  object-position: center;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+}
+
+.roomGalleryNav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  color: #f6f1ea;
+  background: rgba(20, 18, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.roomGalleryNav:hover {
+  background: rgba(20, 18, 16, 0.86);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.roomGalleryNavPrev {
+  left: 16px;
+}
+
+.roomGalleryNavNext {
+  right: 16px;
+}
+
+.roomGalleryThumbs {
+  display: flex;
+  gap: 10px;
+  padding: 14px 22px 10px;
+  overflow-x: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.roomGalleryThumb {
+  flex: 0 0 auto;
+  width: 92px;
+  height: 68px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.48;
+  overflow: hidden;
+}
+
+.roomGalleryThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.roomGalleryThumb:hover,
+.roomGalleryThumbActive {
+  opacity: 1;
+}
+
+.roomGalleryThumbActive {
+  border-color: #f6f1ea;
+}
+
+.roomGalleryFooter {
+  padding: 0 22px 16px;
+}
+
+.roomGalleryCaption {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(246, 241, 234, 0.62);
+}
+
+@media (max-width: 799px) {
+  .roomGalleryPaper {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    margin: 0;
+    box-shadow: none;
+  }
+
+  .roomGalleryHeader {
+    padding: 14px 16px 12px;
+  }
+
+  .roomGalleryTitle {
+    font-size: 18px;
+  }
+
+  .roomGalleryImage {
+    max-width: calc(100% - 24px);
+    max-height: calc(100% - 20px);
+  }
+
+  .roomGalleryNav {
+    width: 40px;
+    height: 40px;
+  }
+
+  .roomGalleryNavPrev {
+    left: 10px;
+  }
+
+  .roomGalleryNavNext {
+    right: 10px;
+  }
+
+  .roomGalleryThumbs {
+    padding: 12px 16px 8px;
+  }
+
+  .roomGalleryThumb {
+    width: 76px;
+    height: 56px;
+  }
+
+  .roomGalleryFooter {
+    padding: 0 16px 14px;
+  }
+}
