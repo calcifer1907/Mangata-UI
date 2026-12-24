@@ -30,7 +30,13 @@ const RoomDetail = () => {
   const { roomId } = useParams<{ roomId: string }>();
   const room = useMemo(() => rooms.find((r) => r.id === roomId), [roomId]);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [galleryRoomId, setGalleryRoomId] = useState(roomId);
   const [loadedImageUrl, setLoadedImageUrl] = useState<string | null>(null);
+
+  if (roomId !== galleryRoomId) {
+    setGalleryRoomId(roomId);
+    setSelectedImageIndex(0);
+  }
 
   const imageUrl = room?.images[selectedImageIndex]?.url;
   const isReady = !imageUrl || loadedImageUrl === imageUrl;
@@ -71,7 +77,7 @@ const RoomDetail = () => {
 
   return (
     <>
-      <Box className="roomDetailRoot">
+      <Box className="roomDetailRoot arena-granulada">
         <Container maxWidth="lg">
           <Stack
             direction="row"
@@ -94,15 +100,19 @@ const RoomDetail = () => {
           </Stack>
         </Container>
 
-        <Box
-          className="roomDetailHero"
-          sx={{ height: { xs: 260, sm: 360, md: 520 } }}
-        >
+        <Box className="roomDetailHero">
           {!isReady && (
             <Box className="roomDetailLoadingOverlay">
               <CircularProgress />
             </Box>
           )}
+          <CardMedia
+            component="img"
+            image={room.images[selectedImageIndex]?.url}
+            alt=""
+            aria-hidden
+            className="roomDetailHeroBackdrop"
+          />
           <CardMedia
             component="img"
             image={room.images[selectedImageIndex]?.url}
@@ -164,19 +174,17 @@ const RoomDetail = () => {
 
             <Stack direction="row" spacing={1} className="roomDetailChips">
               <Chip
-                label={`${room.roomCount} ${
-                  room.roomCount === 1
+                label={`${room.roomCount} ${room.roomCount === 1
                     ? t("roomDetailRoomSingular")
                     : t("roomDetailRoomPlural")
-                }`}
+                  }`}
                 variant="outlined"
               />
               <Chip
-                label={`${room.maxCapacity} ${
-                  room.maxCapacity === 1
+                label={`${room.maxCapacity} ${room.maxCapacity === 1
                     ? t("roomDetailPersonSingular")
                     : t("roomDetailPersonPlural")
-                }`}
+                  }`}
                 variant="outlined"
               />
               <Chip label={room.size} variant="outlined" />
